@@ -1,0 +1,55 @@
+Phishing Detection Model Evaluation
+===================================
+
+Hyperparameters Summary
+-----------------------
+Batch Size: 32
+Total Batches per Epoch: 15
+Learning Rate Schedule: constant
+Initial LR: 0.01000000
+Final LR: 0.01000000
+Epochs: 15
+
+Epoch Metrics
+-------------
+ epoch  batch_size  num_batches  learning_rate  train_loss  val_loss  train_accuracy  val_accuracy
+     1          32           15           0.01    0.657961  0.659741             1.0           1.0
+     2          32           15           0.01    0.625460  0.628778             1.0           1.0
+     3          32           15           0.01    0.595411  0.600056             1.0           1.0
+     4          32           15           0.01    0.567597  0.573379             1.0           1.0
+     5          32           15           0.01    0.541817  0.548579             1.0           1.0
+     6          32           15           0.01    0.517886  0.525488             1.0           1.0
+     7          32           15           0.01    0.495645  0.503965             1.0           1.0
+     8          32           15           0.01    0.474943  0.483879             1.0           1.0
+     9          32           15           0.01    0.455649  0.465108             1.0           1.0
+    10          32           15           0.01    0.437638  0.447541             1.0           1.0
+    11          32           15           0.01    0.420801  0.431082             1.0           1.0
+    12          32           15           0.01    0.405041  0.415638             1.0           1.0
+    13          32           15           0.01    0.390264  0.401124             1.0           1.0
+    14          32           15           0.01    0.376391  0.387472             1.0           1.0
+    15          32           15           0.01    0.363355  0.374617             1.0           1.0
+
+Classification Report
+---------------------
+              precision    recall  f1-score   support
+
+  Legitimate     1.0000    1.0000    1.0000        40
+    Phishing     1.0000    1.0000    1.0000        80
+
+    accuracy                         1.0000       120
+   macro avg     1.0000    1.0000    1.0000       120
+weighted avg     1.0000    1.0000    1.0000       120
+
+Final Metrics
+-------------
+Accuracy: 1.0000
+Precision: 1.0000
+Recall: 1.0000
+F1-score: 1.0000
+
+Confusion matrix (rows=true, columns=predicted):
+                 Legitimate  Phishing
+Legitimate               40         0
+Phishing                  0        80
+
+Class mapping: 0 = Legitimate, 1 = Phishing/Spam
