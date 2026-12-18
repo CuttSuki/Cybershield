@@ -36,6 +36,14 @@ labels `phishing` and `legitimate`.
 
 ## Run and test
 
+Copy `.env.example` to `.env` if needed and fill in `API_KEY` with your Gemini key.
+For deployment, set both `GEMINI_MODEL` and `API_KEY` in the server environment.
+Environment values take precedence over the local file. Restart Flask after edits.
+Keep the key out of source control and client applications.
+With both settings, each valid prediction makes one Gemini request.
+The server splits `evaluation|recommendation` into two fields. Missing,
+empty or extra parts leave both AI fields null without a second request.
+
 ```bash
 flask --app app run
 curl http://127.0.0.1:5000/
@@ -46,12 +54,15 @@ curl -X POST http://127.0.0.1:5000/predict \
 
 ## Render
 
-1. Push this directory to a Git repository, including
-   `phishing_model.joblib`.
-2. Create a Render Web Service from the repository.
-3. Select the Python environment. Render should install `requirements.txt`.
-4. Use `gunicorn app:app` as the start command.
-5. The health endpoint is `/`.
+Use the existing Render web service. In its Environment settings, set
+`GEMINI_MODEL=gemini-3.5-flash-lite` and store `API_KEY` as a secret.
+The local `.env` file stays out of Git. Without these settings the local
+classifier still runs, but both AI fields are null.
+
+`render.yaml` describes the Python service on `main`, including the Gunicorn
+start command and the `/` health check. If the service is managed manually,
+keep its dashboard settings in sync. Before linking a Blueprint, confirm
+the service name matches the existing service and review the proposed changes.
 
 For a free instance, allow cold-start time when sending the first request.
 
@@ -88,4 +99,8 @@ Reload the web app after uploading a new CSV or model.
 
 - `GET /` returns `{"status":"online"}`.
 - `POST /predict` accepts `{"message":"some text"}` and returns a phishing
-  label, confidence, and phishing probability.
+  boolean, label, confidence, phishing probability, `ai_evaluation` and
+  `ai_recommendation`. Gemini receives only the four classifier values.
+  It can interpret low risk as possibly neutral but cannot review the wording.
+  Missing credentials or failed generations leave the affected AI fields
+  as JSON `null` while preserving the local prediction.
